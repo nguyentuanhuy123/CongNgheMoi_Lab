@@ -1,0 +1,25 @@
+<h2>Add Product</h2>
+<form action="/add" method="post">
+  Name: <input name="name">
+  Price: <input name="price">
+  Quantity: <input name="quantity">
+  <button>Add</button>
+</form>
+
+<h2>Products</h2>
+<table border="1">
+  <% products.forEach(p => { %>
+  <tr>
+    <td><%= p.id %></td>
+    <td><%= p.name %></td>
+    <td><%= p.price %></td>
+    <td><%= p.quantity %></td>
+    <td>
+      <a href="/edit/<%= p.id %>">Edit</a> |
+      <a href="/delete/<%= p.id %>">Delete</a>
+    </td>
+  </tr>
+  <% }) %>
+</table>
+
+<a href="/logout">Logout</a>
