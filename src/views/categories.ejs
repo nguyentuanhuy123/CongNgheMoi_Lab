@@ -1,0 +1,20 @@
+<h2>Categories</h2>
+<% if(user.role==='admin'){ %>
+<a href="/categories/add">Thêm category</a>
+<% } %>
+<table border="1">
+<tr><th>Name</th><th>Description</th><th>Action</th></tr>
+<% categories.forEach(c=>{ %>
+<tr>
+<td><%= c.name %></td>
+<td><%= c.description %></td>
+<td>
+<% if(user.role==='admin'){ %>
+<a href="/categories/edit/<%= c.categoryId %>">Edit</a>
+<a href="/categories/delete/<%= c.categoryId %>">Delete</a>
+<% } %>
+</td>
+</tr>
+<% }) %>
+</table>
+<a href="/">Back</a>

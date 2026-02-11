@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product Logs</title>
+</head>
+<body>
+<h2>Xin chào <%= user.username %> (<%= user.role %>)</h2>
+<a href="/">Back to products</a> | <a href="/logout">Logout</a>
+
+<h3>Product Logs</h3>
+<table border="1">
+    <tr>
+        <th>Log ID</th>
+        <th>Product ID</th>
+        <th>Action</th>
+        <th>User ID</th>
+        <th>Time</th>
+    </tr>
+    <% logs.forEach(log => { %>
+    <tr>
+        <td><%= log.logId %></td>
+        <td><%= log.productId %></td>
+        <td><%= log.action %></td>
+        <td><%= log.userId %></td>
+        <td><%= new Date(log.time).toLocaleString() %></td>
+    </tr>
+    <% }) %>
+</table>
+</body>
+</html>

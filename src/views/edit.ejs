@@ -1,0 +1,19 @@
+<h2>Edit Product</h2>
+<form action="/edit/<%= product.id %>" method="POST" enctype="multipart/form-data">
+  <label>Name: <input name="name" value="<%= product.name %>"/></label><br/>
+  <label>Price: <input name="price" value="<%= product.price %>"/></label><br/>
+  <label>Quantity: <input name="quantity" value="<%= product.quantity %>"/></label><br/>
+  <label>Category:
+    <select name="categoryId" required>
+      <option value="">-- Chọn category --</option>
+      <% categories.forEach(c => { %>
+        <option value="<%= c.categoryId %>" <%= product.categoryId === c.categoryId ? 'selected' : '' %> >
+          <%= c.name %>
+        </option>
+      <% }) %>
+    </select>
+  </label><br/>
+  <label>Image: <input type="file" name="image"/></label><br/>
+  <button type="submit">Update</button>
+</form>
+<a href="/">Back</a>

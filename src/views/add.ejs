@@ -1,0 +1,17 @@
+<h2>Thêm sản phẩm</h2>
+<form action="/add" method="POST" enctype="multipart/form-data">
+  <label>Name: <input name="name"/></label><br/>
+  <label>Price: <input name="price"/></label><br/>
+  <label>Quantity: <input name="quantity"/></label><br/>
+  <label>Category:
+    <select name="categoryId" required>
+      <option value="">-- Chọn category --</option>
+      <% categories.forEach(c => { %>
+        <option value="<%= c.categoryId %>"><%= c.name %></option>
+      <% }) %>
+    </select>
+  </label><br/>
+  <label>Image: <input type="file" name="image"/></label><br/>
+  <button type="submit">Add</button>
+</form>
+<a href="/">Back</a>

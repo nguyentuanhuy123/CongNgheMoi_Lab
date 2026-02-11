@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head><title>Products</title></head>
+<body>
+<h2>Xin chào <%= user.username %> (<%= user.role %>)</h2>
+<a href="/logout">Logout</a>
+<% if(user.role==='admin'){ %>
+<a href="/add">Thêm sản phẩm</a>
+<% } %>
+<% if(user.role==='admin'){ %>
+<a href="/categories">Quản lý Category</a>
+<% } %>
+<% if(user.role==='admin'){ %>
+<a href="/logs">LOGS</a>
+<% } %>
+
+<table border="1">
+<tr>
+  <th>Image</th>
+  <th>Name</th>
+  <th>Price</th>
+  <th>Quantity</th>
+  <th>Category</th>
+  <th>Action</th>
+</tr>
+<% products.forEach(p=>{ %>
+<tr>
+  <td><img src="<%= p.url_image %>" width="50"/></td>
+  <td><%= p.name %></td>
+  <td><%= p.price %></td>
+  <td>
+    <%= p.quantity %>
+    <% if(p.quantity<5){ %> 🔴 Sắp hết <% } %>
+  </td>
+  <td><%= p.categoryName %></td>
+  <td>
+    <% if(user.role==='admin'){ %>
+      <a href="/edit/<%= p.id %>">Edit</a>
+      <a href="/delete/<%= p.id %>">Delete</a>
+    <% } %>
+  </td>
+</tr>
+<% }) %>
+</table>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Danh sách Category</title>
+</head>
+<body>
+<h2>Danh sách Category</h2>
+<a href="/categories/add">Thêm category</a>
+<a href="/">Quay về Products</a>
+<table border="1">
+<tr>
+  <th>Name</th>
+  <th>Description</th>
+  <th>Action</th>
+</tr>
+<% categories.forEach(c => { %>
+<tr>
+  <td><%= c.name %></td>
+  <td><%= c.description %></td>
+  <td>
+    <a href="/categories/edit/<%= c.categoryId %>">Edit</a>
+    <a href="/categories/delete/<%= c.categoryId %>">Delete</a>
+  </td>
+</tr>
+<% }) %>
+</table>
+</body>
+</html>
