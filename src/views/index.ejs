@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Quản lý sản phẩm</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      padding: 30px;
+    }
+    h1 {
+      text-align: center;
+    }
+    a.button {
+      display: inline-block;
+      margin-bottom: 15px;
+      padding: 10px 15px;
+      background: #4CAF50;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+    }
+    th, td {
+      padding: 12px;
+      text-align: center;
+      border-bottom: 1px solid #ddd;
+    }
+    th {
+      background: #2196F3;
+      color: white;
+    }
+    img {
+      border-radius: 6px;
+    }
+    .action a {
+      margin: 0 5px;
+      text-decoration: none;
+      color: #2196F3;
+      font-weight: bold;
+    }
+    .delete {
+      color: red;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Danh sách sản phẩm</h1>
+
+  <a href="/add" class="button">➕ Thêm sản phẩm</a>
+
+  <table>
+    <tr>
+      <th>Hình ảnh</th>
+      <th>Tên sản phẩm</th>
+      <th>Giá</th>
+      <th>Số lượng</th>
+      <th>Hành động</th>
+    </tr>
+
+    <% products.forEach(p => { %>
+      <tr>
+        <td>
+          <% if (p.url_image) { %>
+            <img src="<%= p.url_image %>" width="80">
+          <% } %>
+        </td>
+        <td><%= p.name %></td>
+        <td><%= p.price %></td>
+        <td><%= p.quantity %></td>
+        <td class="action">
+          <a href="/edit/<%= p.id %>">✏️ Sửa</a>
+          <a href="/delete/<%= p.id %>" class="delete"
+             onclick="return confirm('Xoá sản phẩm này?')">🗑 Xoá</a>
+        </td>
+      </tr>
+    <% }) %>
+  </table>
+
+</body>
+</html>

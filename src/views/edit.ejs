@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Chỉnh sửa sản phẩm</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      padding: 30px;
+    }
+    .form-container {
+      width: 400px;
+      margin: auto;
+      background: white;
+      padding: 25px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+    }
+    img {
+      display: block;
+      margin: 10px auto;
+      border-radius: 6px;
+    }
+    button {
+      background: #2196F3;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    a {
+      display: block;
+      text-align: center;
+      margin-top: 10px;
+      text-decoration: none;
+      color: #2196F3;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="form-container">
+    <h2>Chỉnh sửa sản phẩm</h2>
+
+    <form action="/edit/<%= product.id %>" method="POST" enctype="multipart/form-data">
+      <input type="text" name="name" value="<%= product.name %>" required>
+      <input type="number" name="price" value="<%= product.price %>" required>
+      <input type="number" name="quantity" value="<%= product.quantity %>" required>
+
+      <% if (product.url_image) { %>
+        <img src="<%= product.url_image %>" width="120">
+      <% } %>
+
+      <input type="file" name="image">
+
+      <button type="submit">Cập nhật</button>
+    </form>
+
+    <a href="/">⬅ Quay về danh sách</a>
+  </div>
+
+</body>
+</html>
