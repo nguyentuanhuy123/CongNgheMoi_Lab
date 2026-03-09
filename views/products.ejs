@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Quản lý sản phẩm S3</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.6; padding: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: #f4f4f4; }
+        img { border-radius: 5px; object-fit: cover; border: 1px solid #eee; }
+        .alert { padding: 15px; margin-bottom: 20px; border: 1px solid transparent; border-radius: 4px; }
+        .alert-success { color: #155724; background-color: #d4edda; border-color: #c3e6cb; }
+    </style>
+</head>
+<body>
+    <h1>Thêm sản phẩm mới</h1>
+    
+    <% if (locals.message) { %>
+        <div class="alert alert-success"><%= message %></div>
+    <% } %>
+
+    <form action="/products" method="POST" enctype="multipart/form-data">
+        <input type="text" name="name" placeholder="Tên sản phẩm" required>
+        <input type="number" name="price" placeholder="Giá" required>
+        <input type="file" name="image" accept="image/*" required>
+        <button type="submit">Upload lên S3</button>
+    </form>
+
+    <hr>
+
+    <h2>Danh sách sản phẩm</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Tên</th>
+                <th>Giá</th>
+                <th>Hình ảnh</th>
+                <th>Thao tác</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% products.forEach(product => { %>
+                <tr>
+                    <td><%= product.name %></td>
+                    <td><%= product.price %></td>
+                    <td>
+                        <img src="<%= product.image %>" width="120" alt="product">
+                    </td>
+                    <td>
+                        <form action="/products/delete/<%= product.id %>" method="POST">
+                            <button type="submit" onclick="return confirm('Xóa ảnh trên S3?')">Xóa</button>
+                        </form>
+                    </td>
+                </tr>
+            <% }) %>
+        </tbody>
+    </table>
+</body>
+</html>
