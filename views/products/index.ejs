@@ -1,0 +1,26 @@
+
+
+<h1>Danh sách sản phẩm</h1>
+
+<div class="grid">
+  <% if (products.length === 0) { %>
+    <p>Không có sản phẩm</p>
+  <% } %>
+
+  <% products.forEach(p => { %>
+    <div class="card">
+      <img src="<%= p.url_image || '/no-image.png' %>" />
+
+      <h3><%= p.name %></h3>
+
+      <p>💰 Giá: <%= p.price %></p>
+      <p>📦 Tồn: <%= p.unit_in_stock %></p>
+
+      <div class="actions">
+        <a href="/<%= p.id %>">Chi tiết</a>
+        <a href="/edit/<%= p.id %>">Sửa</a>
+        <a href="/delete/<%= p.id %>" onclick="return confirm('Xóa?')">Xóa</a>
+      </div>
+    </div>
+  <% }) %>
+</div>

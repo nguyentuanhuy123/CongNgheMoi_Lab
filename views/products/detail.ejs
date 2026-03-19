@@ -1,0 +1,15 @@
+
+
+<h1>Chi tiết sản phẩm</h1>
+
+<div class="detail-card">
+  <img src="<%= product.url_image %>">
+
+  <h2><%= product.name %></h2>
+
+  <p>💰 Giá: <%= product.price %></p>
+  <p>📦 Tồn kho: <%= product.unit_in_stock %></p>
+
+  <a href="/edit/<%= product.id %>">Sửa</a>
+  <a href="/delete/<%= product.id %>" onclick="return confirm('Xóa?')">Xóa</a>
+</div>
